@@ -1,0 +1,237 @@
+{
+    "enabled": {
+        "description": "总开关",
+        "type": "bool",
+        "hint": "豆包 Seed TTS 插件总开关，请在配置好 API Key 后再打开此开关",
+        "default": true
+    },
+    "auto": {
+        "description": "调用配置",
+        "type": "object",
+        "hint": "本插件有一定概率主动将bot本来要发送的文本转成语音发送",
+        "items": {
+            "only_llm_result": {
+                "description": "只处理LLM结果",
+                "type": "bool",
+                "hint": "只处理 LLM 返回的消息。建议打开",
+                "default": true
+            },
+            "tts_prob": {
+                "description": "主动转语音发送的概率",
+                "type": "float",
+                "hint": "",
+                "slider": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0.01
+                },
+                "default": 0.15
+            },
+            "max_msg_len": {
+                "description": "文本长度限制",
+                "type": "int",
+                "hint": "超过此长度的文本不会被转成语音发送",
+                "slider": {
+                    "min": 0,
+                    "max": 200,
+                    "step": 1
+                },
+                "default": 50
+            }
+        }
+    },
+    "client": {
+        "description": "API 配置",
+        "type": "object",
+        "hint": "豆包 Seed TTS HTTP Chunked 单向流式接口配置",
+        "items": {
+            "base_url": {
+                "description": "API 接口地址",
+                "type": "string",
+                "hint": "默认即可，使用豆包 HTTP Chunked 单向流式接口",
+                "default": "https://openspeech.bytedance.com/api/v3/tts/unidirectional"
+            },
+            "api_key": {
+                "description": "API Key (X-Api-Key)",
+                "type": "string",
+                "hint": "必填！豆包语音控制台 API Key，请前往火山引擎控制台获取",
+                "default": ""
+            },
+            "resource_id": {
+                "description": "资源 Resource ID (X-Api-Resource-Id)",
+                "type": "string",
+                "hint": "决定调用的模型版本与计费方式：语音合成填 seed-tts-2.0 / seed-tts-1.0；声音复刻填 seed-icl-2.0 / seed-icl-1.0",
+                "options": [
+                    "seed-tts-2.0",
+                    "seed-tts-1.0",
+                    "seed-tts-1.0-concurr",
+                    "seed-icl-2.0",
+                    "seed-icl-1.0",
+                    "seed-icl-1.0-concurr"
+                ],
+                "default": "seed-tts-2.0"
+            },
+            "timeout": {
+                "description": "请求超时时间",
+                "hint": "单位为秒",
+                "type": "int",
+                "slider": {
+                    "min": 30,
+                    "max": 180,
+                    "step": 1
+                },
+                "default": 60
+            }
+        }
+    },
+    "default_params": {
+        "description": "TTS默认参数",
+        "type": "object",
+        "hint": "这些参数将用于每次语音合成请求；speaker 为豆包音色ID，按语种分别配置，文本会按语种自动切段并用对应音色合成",
+        "items": {
+            "speaker_zh": {
+                "description": "中文音色ID (zh-cn，支持中英混)",
+                "type": "string",
+                "hint": "豆包中文音色ID。会用于中文段和纯英文段（豆包 zh-cn 支持中英混）。声音复刻自训音色填 S_xxx 或 icl_xxx",
+                "default": "zh_female_shuangkuaisisi_moon_bigtts"
+            },
+            "speaker_ja": {
+                "description": "日文音色ID (ja)",
+                "type": "string",
+                "hint": "豆包日文音色ID。仅当文本含日文假名时启用；留空表示禁用日文切换（含日文也走中文音色，可能读不出来）",
+                "default": ""
+            },
+            "format": {
+                "description": "输出音频格式",
+                "type": "string",
+                "hint": "输出音频的格式，建议 mp3",
+                "options": [
+                    "mp3",
+                    "wav",
+                    "pcm",
+                    "ogg_opus"
+                ],
+                "default": "mp3"
+            },
+            "sample_rate": {
+                "description": "音频采样率",
+                "type": "int",
+                "hint": "可选 8000/16000/22050/24000/32000/44100/48000",
+                "options": [
+                    8000,
+                    16000,
+                    22050,
+                    24000,
+                    32000,
+                    44100,
+                    48000
+                ],
+                "default": 24000
+            },
+            "speech_rate": {
+                "description": "语速",
+                "type": "int",
+                "hint": "取值范围 [-50,100]，100 代表 2.0 倍速，-50 代表 0.5 倍速",
+                "slider": {
+                    "min": -50,
+                    "max": 100,
+                    "step": 1
+                },
+                "default": 0
+            },
+            "emotion": {
+                "description": "默认情感",
+                "type": "string",
+                "hint": "未启用情感模型，或情感模型调用失败时使用的兜底情感；留空表示不携带 emotion 参数。仅部分音色支持情感，详见豆包文档",
+                "options": [
+                    "",
+                    "neutral",
+                    "happy",
+                    "sad",
+                    "angry",
+                    "surprised",
+                    "fear",
+                    "hate",
+                    "excited",
+                    "coldness",
+                    "depressed",
+                    "lovey-dovey",
+                    "shy",
+                    "comfort",
+                    "tension",
+                    "tender",
+                    "storytelling",
+                    "radio",
+                    "magnetic",
+                    "advertising",
+                    "vocal-fry",
+                    "ASMR",
+                    "news",
+                    "entertainment",
+                    "dialect"
+                ],
+                "default": ""
+            },
+            "emotion_scale": {
+                "description": "默认情感强度",
+                "type": "int",
+                "hint": "取值 1~5，默认 4。情绪值越大情感越明显，但 1~5 非线性增长",
+                "slider": {
+                    "min": 1,
+                    "max": 5,
+                    "step": 1
+                },
+                "default": 4
+            }
+        }
+    },
+    "emotion_llm_enabled": {
+        "description": "启用情感模型判断表情",
+        "type": "bool",
+        "default": false,
+        "hint": "开启后将调用指定对话模型，根据文本判断豆包 emotion + emotion_scale 并自动填入合成参数"
+    },
+    "emotion_llm_provider_id": {
+        "description": "情感模型Provider ID",
+        "type": "string",
+        "default": "",
+        "hint": "留空则使用当前对话的模型",
+        "_special": "select_provider"
+    },
+    "ffmpeg_path": {
+        "description": "ffmpeg 可执行文件路径",
+        "type": "string",
+        "default": "",
+        "hint": "仅在文本中同时含有中文和日文需要拼接多段音频时使用。留空则从系统 PATH 查找 ffmpeg；可填写绝对路径覆盖（如 C:/ffmpeg/bin/ffmpeg.exe）"
+    },
+    "cache": {
+        "description": "缓存配置",
+        "type": "object",
+        "hint": "",
+        "items": {
+            "enabled": {
+                "description": "启用语音缓存",
+                "hint": "开启后，请求参数一致时直接复用本地缓存音频，减少重复推理",
+                "type": "bool",
+                "default": true
+            },
+            "expire_hours": {
+                "description": "缓存过期时间(h)",
+                "hint": "单位为小时。 0 表示永不过期，大于 0 时按文件修改时间判断是否过期",
+                "type": "int",
+                "slider": {
+                    "min": 0,
+                    "max": 240,
+                    "step": 1
+                },
+                "default": 0
+            },
+            "path": {
+                "description": "缓存路径",
+                "hint": "请使用 \" / \" 分隔路径，支持绝对路径和相对路径；留空时默认 data/plugins_data/astrbot_plugin_doubao_tts/audio",
+                "type": "string",
+                "default": "data/plugins_data/astrbot_plugin_doubao_tts/audio"
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+name: astrbot_plugin_doubao_tts
+display_name: Doubao TTS
+desc: 对接火山引擎豆包 Seed TTS（含声音复刻 ICL）接口，为 AstrBot 提供文本转语音服务，支持自动情感判断、多语种音色切换、自动音频拼接
+help: 见 README.md，关键步骤：①火山引擎控制台开通豆包语音 / 声音复刻；②填 API Key 与 Resource ID；③按语种填 speaker_zh / speaker_ja；④（多语种场景需要）安装 ffmpeg
+version: v1.0.0
+author: Retr0
+repo: https://github.com/makabaka11/astrbot_plugin_doubao_tts
