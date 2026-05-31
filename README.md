@@ -24,7 +24,7 @@
 在 AstrBot 插件市场搜索 `doubao_tts` 安装，或手动克隆：
 
 ```bash
-git clone https://github.com/Zhalslar/astrbot_plugin_doubao_tts.git
+git clone https://github.com/makabaka11/astrbot_plugin_doubao_tts.git
 ```
 
 ## ⚙️ 配置
